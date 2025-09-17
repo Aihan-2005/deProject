@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📱 Simple Client-side Authentication (Next.js + TypeScript + Tailwind + shadcn)
 
-## Getting Started
+A simple client-side authentication flow with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**.  
+User can login with an **Iranian mobile number**, data is fetched from a public API, stored in `localStorage`, and displayed on a dashboard.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Features
+- 📱 **Login Page**
+  - Single input for Iranian mobile numbers
+  - Validation for formats:
+    - `09xxxxxxxxx`
+    - `+989xxxxxxxxx`
+    - `00989xxxxxxxxx`
+  - On successful login:
+    - Fetches random user from `randomuser.me`
+    - Saves user data (name, email, picture) in `localStorage`
+    - Redirects to dashboard
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- 🏠 **Dashboard Page**
+  - Shows user profile (name, email, picture)
+  - Logout button → clears `localStorage` + redirects to login
+  - Protects route (redirects to login if no user in `localStorage`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 🎨 **UI Components**
+  - Reusable `Button`, `Input`, and `Form` with `shadcn/ui`
+  - Styled with Tailwind CSS
+  - Accessible with ARIA attributes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ⚙️ Tech Stack
+- [Next.js (App Router)](https://nextjs.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [zod](https://zod.dev/) + [react-hook-form](https://react-hook-form.com/)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📂 Project Structure
