@@ -21,7 +21,6 @@ import { validateIranianPhone } from "@/lib/validation";
 import { setUser } from "@/lib/storage";
 import type { User } from "@/types/user";
 
-// تعریف اسکیمای ولیدیشن
 const loginSchema = z.object({
   phone: z
     .string()
@@ -51,7 +50,6 @@ export default function LoginForm() {
     try {
       setLoading(true);
 
-      // شبیه‌سازی درخواست API
       const res = await fetch("https://randomuser.me/api/?results=1&nat=us");
       const json = await res.json();
       const result = json.results[0];
