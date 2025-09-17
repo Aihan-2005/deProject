@@ -12,7 +12,7 @@ export default function ThemeToggle() {
   useEffect(() => setMounted(true), []);
   if (!mounted) return null; 
 
-  const currentTheme = theme === "system" ? systemTheme : theme;
+  const currentTheme = theme === "system" ? (systemTheme??"light") : theme;
   const isDark = currentTheme === "dark";
 
   return (
@@ -24,5 +24,5 @@ export default function ThemeToggle() {
     >
       {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </Button>
-  );
+  ); 
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useTheme } from "next-themes";
+import { useEffect,useState } from "react";
 
 interface ThemeWrapperProps{
     children:React.ReactNode;
@@ -8,6 +9,10 @@ interface ThemeWrapperProps{
 
 export default function ThemeWrapper({children}:ThemeWrapperProps){
     const {resolvedTheme } = useTheme();
+    const [mounted,setMounted] = useState(false);
+
+    useEffect(()=>setMounted(true),[]);
+    if(!mounted) return null;
 
     return(
         <div className={`min-h-screen flex flex-col ${
