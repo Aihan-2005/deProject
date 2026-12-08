@@ -1,41 +1,21 @@
-# 📱 Simple Client-side Authentication (Next.js + TypeScript + Tailwind + shadcn)
+# Persian mobile login demo
 
-A simple client-side authentication flow with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**.  
-User can login with an **Iranian mobile number**, data is fetched from a public API, stored in `localStorage`, and displayed on a dashboard.
+A Next.js and TypeScript exercise in client-side form validation and session-like browser state. Enter an Iranian mobile number, and the form retrieves a sample profile from Random User, saves it in local storage and opens the dashboard. The phone number validates the input format only. The app does not send a verification code.
 
----
+## Try the flow
 
-## 🚀 Features
-- 📱 **Login Page**
-  - Single input for Iranian mobile numbers
-  - Validation for formats:
-    - `09xxxxxxxxx`
-    - `+989xxxxxxxxx`
-    - `00989xxxxxxxxx`
-  - On successful login:
-    - Fetches random user from `randomuser.me`
-    - Saves user data (name, email, picture) in `localStorage`
-    - Redirects to dashboard
+```sh
+npm ci
+npm run dev
+```
 
-- 🏠 **Dashboard Page**
-  - Shows user profile (name, email, picture)
-  - Logout button → clears `localStorage` + redirects to login
-  - Protects route (redirects to login if no user in `localStorage`)
+Open `http://localhost:3000/login`. The validator accepts numbers beginning with `09`, `+989` or `00989` and checks the remaining digit count. Use a fictitious number in one of those formats. After login, reload `/dashboard` to see the locally saved profile, then sign out to clear it. Loading a new profile requires network access to `randomuser.me`.
 
-- 🎨 **UI Components**
-  - Reusable `Button`, `Input`, and `Form` with `shadcn/ui`
-  - Styled with Tailwind CSS
-  - Accessible with ARIA attributes
+## Read the implementation
 
----
+- [LoginForm](src/components/forms/LoginForm.tsx) connects React Hook Form and Zod to the profile request.
+- [Phone validation](src/lib/validation.ts) defines the three accepted formats.
+- [Storage helpers](src/lib/storage.ts) serialize the sample profile for the browser.
+- [Dashboard](src/app/dashboard/DashboardPage.tsx) reads the saved user and handles sign-out.
 
-## ⚙️ Tech Stack
-- [Next.js (App Router)](https://nextjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
-- [zod](https://zod.dev/) + [react-hook-form](https://react-hook-form.com/)
-
----
-
-## 📂 Project Structure
+This flow is suitable for UI practice. Access control for real accounts would require a server to verify identity.
